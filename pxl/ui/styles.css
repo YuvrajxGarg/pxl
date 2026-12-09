@@ -223,6 +223,11 @@ body.win .topbar { padding-right: 18px; }
 @keyframes drop { from { opacity: 0; transform: translateY(-26px) scale(.9); } }
 .tile-row .lbl { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text3); font-size: 11.5px; font-weight: 600; }
 .pick { width: 100%; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+/* The list scrolls inside the window so the title and the Install button always stay in view. */
+#welcome .pick { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: 2px; scrollbar-width: thin; }
+#welcome .pick button { flex: none; }
+#welcome .pick::-webkit-scrollbar { width: 6px; }
+#welcome .pick::-webkit-scrollbar-thumb { background: var(--stroke-strong); border-radius: 6px; }
 .pick button { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--stroke);
   transition: border-color .15s, background .15s; width: 100%; }
 .pick button:hover { border-color: var(--stroke-strong); }
