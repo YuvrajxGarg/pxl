@@ -264,11 +264,14 @@ body.win .titlebar { display: none; }
 #welcome .dots i { height: 6px; width: 8px; border-radius: 6px; background: var(--raised); transition: width .3s, background .3s; }
 #welcome .dots i.on { background: var(--accent); }
 #welcome .dots i.cur { width: 26px; }
-#welcome .page { flex: 1; width: 100%; max-width: 560px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+#welcome .page { flex: 1; min-height: 0; overflow-y: auto; width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center;
   text-align: center; animation: slide .35s cubic-bezier(.3,.9,.3,1); position: relative; }
+/* Centre with auto margins, not justify-content, so tall pages scroll from the top instead of being clipped above it. */
+#welcome .page > :first-child { margin-top: auto; }
+#welcome .page > :last-child { margin-bottom: auto; }
 #welcome h1 { font: 700 28px var(--font-display); margin: 26px 0 8px; letter-spacing: -.01em; }
 #welcome .lead { color: var(--text2); font-size: 14px; line-height: 1.5; margin-bottom: 26px; }
-#welcome .foot { width: 100%; max-width: 560px; display: flex; align-items: center; gap: 14px; position: relative; }
+#welcome .foot { flex: none; padding-top: 16px; width: 100%; max-width: 560px; display: flex; align-items: center; gap: 14px; position: relative; }
 #welcome .foot .btn-primary { width: 180px; margin-left: auto; }
 .facts { display: flex; gap: 10px; width: 100%; }
 .fact { flex: 1; text-align: left; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
